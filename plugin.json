@@ -1,0 +1,21 @@
+{
+  "name": "ux-flow-recorder",
+  "displayName": "UX Flow Recorder",
+  "version": "1.0.0",
+  "description": "Autonomously record real website user flows from natural-language instructions using Playwright and Playwright MCP, producing Mobbin-style UX documentation: deduplicated PNG screenshots, action logs, flow.json, summary.md, and an interactive zoomable HTML flow viewer.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Bacha Bakradze",
+    "url": "https://github.com/baqradze"
+  },
+  "homepage": "https://github.com/baqradze/ux-flow-recorder",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baqradze/ux-flow-recorder"
+  },
+  "suggestedPrompts": [
+    "Record the checkout flow of https://example.com on a desktop viewport of 1920x1080",
+    "Record https://example.com on mobile (390x844) and propose the most important user flows first",
+    "Capture the onboarding and pricing flow of this web app and generate a Mobbin-style HTML viewer"
+  ]
+}

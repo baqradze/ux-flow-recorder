@@ -1,0 +1,78 @@
+{
+  "viewports": {
+    "mobile": {
+      "name": "mobile",
+      "label": "Mobile (iPhone 14)",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "mobile-large": {
+      "name": "mobile-large",
+      "label": "Mobile Large (iPhone 15 Pro Max)",
+      "width": 430,
+      "height": 932,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "tablet": {
+      "name": "tablet",
+      "label": "Tablet (iPad)",
+      "width": 768,
+      "height": 1024,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "desktop": {
+      "name": "desktop",
+      "label": "Desktop (1440x900)",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false
+    },
+    "desktop-hd": {
+      "name": "desktop-hd",
+      "label": "Desktop HD (1920x1080)",
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false
+    }
+  },
+  "limits": {
+    "maxSteps": 30,
+    "maxRetriesPerStep": 2,
+    "stepTimeoutMs": 15000,
+    "navigationTimeoutMs": 30000
+  },
+  "stabilization": {
+    "networkIdleTimeoutMs": 4000,
+    "domQuietMs": 450,
+    "animationSettleMs": 350,
+    "maxStabilizeMs": 5000,
+    "postActionDelayMs": 250
+  },
+  "deduplication": {
+    "pixelmatchThreshold": 0.1,
+    "minChangedPixelRatio": 0.008,
+    "maxPerceptualHammingDistance": 3,
+    "preserveOnUrlChange": true,
+    "preserveOnModalChange": true,
+    "preserveOnDomStateDelta": true
+  },
+  "safety": {
+    "maskSensitiveInputs": true,
+    "blurSensitiveInScreenshots": true,
+    "pauseOnCaptcha": true,
+    "pauseOnMfa": true,
+    "pauseOnPaymentSubmit": true,
+    "pauseOnDestructiveAction": true
+  }
+}

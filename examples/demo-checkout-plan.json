@@ -1,0 +1,114 @@
+{
+  "name": "Demo Web Shop — Mobile Checkout Flow",
+  "description": "Autonomous mobile (390x844) UX flow recording from homepage search through product details, cart addition, shopping cart, and checkout sign-in/guest gate, stopping safely before payment.",
+  "instruction": "Record the checkout flow of https://demowebshop.tricentis.com on a mobile viewport of 390x844. Start from the homepage, search for a product, open its details, add it to the cart, proceed to checkout, and stop before submitting payment.",
+  "startUrl": "https://demowebshop.tricentis.com",
+  "viewport": "390x844",
+  "maxSteps": 20,
+  "completionCriteria": [
+    "Homepage captured at 390x844",
+    "Product search results for 'laptop' captured",
+    "Product detail page for 14.1-inch Laptop captured",
+    "Non-URL-changing Add to Cart confirmation state captured",
+    "Duplicate capture automatically deduplicated",
+    "Shopping Cart page with item & terms checkbox captured",
+    "Checkout flow reached and stopped safely before submitting payment"
+  ],
+  "stopBefore": [
+    "Payment submission",
+    "Final order placement"
+  ],
+  "steps": [
+    {
+      "id": "open-home",
+      "action": "navigate",
+      "url": "https://demowebshop.tricentis.com/",
+      "description": "Navigate to Demo Web Shop homepage",
+      "screenName": "Homepage",
+      "screenDescription": "Mobile storefront landing page with search bar, categories, and featured products."
+    },
+    {
+      "id": "enter-search",
+      "action": "fill",
+      "locator": { "css": "#small-searchterms" },
+      "fallbackLocators": [{ "role": "textbox" }],
+      "value": "laptop",
+      "description": "Type 'laptop' into store search box",
+      "captureScreenshot": false
+    },
+    {
+      "id": "submit-search",
+      "action": "click",
+      "locator": { "role": "button", "name": "Search" },
+      "description": "Submit product search for 'laptop'",
+      "screenName": "Search Results — Laptop",
+      "screenDescription": "Search results listing matching laptop products."
+    },
+    {
+      "id": "open-product",
+      "action": "click",
+      "locator": { "role": "link", "name": "14.1-inch Laptop", "exact": true },
+      "fallbackLocators": [{ "css": ".product-title a" }],
+      "description": "Open 14.1-inch Laptop product details",
+      "screenName": "Product Details — 14.1-inch Laptop",
+      "screenDescription": "Product detail view with price, description, quantity input, and Add to Cart CTA."
+    },
+    {
+      "id": "add-to-cart",
+      "action": "click",
+      "locator": { "css": "#add-to-cart-button-31" },
+      "fallbackLocators": [{ "role": "button", "name": "Add to cart" }],
+      "description": "Add 14.1-inch Laptop to shopping cart",
+      "screenName": "Product Added to Cart (Notification)",
+      "screenDescription": "In-page state change without URL navigation: green confirmation banner appears and cart counter increments to (1).",
+      "screenKind": "state_change"
+    },
+    {
+      "id": "redundant-capture-test",
+      "action": "screenshot",
+      "description": "Redundant capture check (should be deduplicated)",
+      "screenName": "Duplicate Check"
+    },
+    {
+      "id": "open-cart",
+      "action": "click",
+      "locator": { "css": "#topcartlink a" },
+      "fallbackLocators": [{ "role": "link", "name": "Shopping cart" }],
+      "description": "Open Shopping Cart",
+      "screenName": "Shopping Cart",
+      "screenDescription": "Cart summary showing 14.1-inch Laptop, subtotal, terms checkbox, and Checkout button."
+    },
+    {
+      "id": "accept-terms",
+      "action": "check",
+      "locator": { "css": "#termsofservice" },
+      "description": "Accept terms of service checkbox",
+      "captureScreenshot": false
+    },
+    {
+      "id": "proceed-checkout",
+      "action": "click",
+      "locator": { "css": "#checkout" },
+      "fallbackLocators": [{ "role": "button", "name": "Checkout" }],
+      "description": "Proceed to Checkout",
+      "screenName": "Checkout — Sign In or Guest",
+      "screenDescription": "Checkout entry screen offering Returning Customer sign-in or Checkout as Guest."
+    },
+    {
+      "id": "checkout-as-guest",
+      "action": "click",
+      "locator": { "role": "button", "name": "Checkout as Guest" },
+      "fallbackLocators": [{ "css": ".checkout-as-guest-button" }],
+      "description": "Continue checkout as Guest",
+      "screenName": "Checkout — Billing Address",
+      "screenDescription": "One-page checkout accordion starting at Billing Address before shipping and payment."
+    },
+    {
+      "id": "stop-before-payment",
+      "action": "pause_for_human",
+      "pauseReason": "payment_submission",
+      "description": "Stop safely before entering personal/payment details and submitting order",
+      "screenName": "Checkout — Paused Before Payment"
+    }
+  ]
+}

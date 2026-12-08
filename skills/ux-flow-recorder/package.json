@@ -1,0 +1,28 @@
+{
+  "name": "ux-flow-recorder",
+  "version": "1.0.0",
+  "description": "Autonomous website user flow recorder producing Mobbin-style UX documentation.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "cli": "tsx scripts/cli.ts",
+    "inspect": "tsx scripts/cli.ts inspect",
+    "record": "tsx scripts/cli.ts record",
+    "dedupe": "tsx scripts/cli.ts dedupe",
+    "viewer": "tsx scripts/cli.ts viewer"
+  },
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.54.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pixelmatch": "^5.2.6",
+    "@types/pngjs": "^6.0.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

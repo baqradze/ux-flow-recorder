@@ -1,0 +1,68 @@
+{
+  "name": "Mobile Checkout Flow",
+  "description": "End-to-end e-commerce product discovery, cart addition, and checkout up to payment review.",
+  "instruction": "Record the checkout flow on a mobile viewport of 390x844. Start from the homepage, search for a product, open its details, add it to the cart, proceed to checkout, and stop before submitting payment.",
+  "startUrl": "https://example-store.test",
+  "viewport": "390x844",
+  "maxSteps": 25,
+  "completionCriteria": [
+    "Homepage captured",
+    "Product search results captured",
+    "Product details page captured",
+    "Item added to cart and cart state captured",
+    "Checkout form and order overview captured",
+    "Stopped safely before submitting payment"
+  ],
+  "stopBefore": [
+    "Payment submission",
+    "Final order placement"
+  ],
+  "steps": [
+    {
+      "id": "home",
+      "action": "navigate",
+      "url": "https://example-store.test",
+      "description": "Open store homepage",
+      "screenName": "Homepage",
+      "screenDescription": "Initial mobile landing screen showing featured products and search."
+    },
+    {
+      "id": "search-input",
+      "action": "fill",
+      "locator": { "placeholder": "Search products" },
+      "value": "backpack",
+      "description": "Enter search query",
+      "captureScreenshot": false
+    },
+    {
+      "id": "search-submit",
+      "action": "press",
+      "key": "Enter",
+      "description": "Submit product search",
+      "screenName": "Search Results",
+      "screenDescription": "Filtered catalog matching the search term."
+    },
+    {
+      "id": "open-product",
+      "action": "click",
+      "locator": { "role": "link", "name": "Backpack" },
+      "description": "Open product detail page",
+      "screenName": "Product Details"
+    },
+    {
+      "id": "add-to-cart",
+      "action": "click",
+      "locator": { "role": "button", "name": "Add to cart" },
+      "description": "Add product to shopping cart",
+      "screenName": "Product Added to Cart",
+      "screenKind": "state_change"
+    },
+    {
+      "id": "stop-before-payment",
+      "action": "pause_for_human",
+      "pauseReason": "payment_submission",
+      "description": "Stop before submitting payment",
+      "screenName": "Checkout Review — Paused Before Payment"
+    }
+  ]
+}
